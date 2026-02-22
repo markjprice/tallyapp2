@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Home · TallyApp{% endblock %}
+
+{% block content %}
+<div class="card">
+  {% if user.is_authenticated %}
+    <p class="muted">Hi {{ user.username }}. You’re signed in.</p>
+  {% else %}
+    <p class="muted">You’re not signed in yet. Log in to admin.</p>
+    <div class="card-actions">
+      <a class="btn primary" href="/admin">Log in</a>
+    </div>
+  {% endif %}
+
+  <hr style="border:0;border-top:1px solid rgba(255,255,255,0.14); margin:16px 0;">
+
+  <p class="muted">
+    Signed-in users right now (approx): <strong>{{ active_user_count }}</strong>
+  </p>
+</div>
+{% endblock %}
