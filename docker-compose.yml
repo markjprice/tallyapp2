@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: tallyapp
+      POSTGRES_USER: tallyapp
+      POSTGRES_PASSWORD: s3cret-N!nja
+    volumes:
+      - tallyapp_postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  web:
+    build:
+      context: .
+    depends_on:
+      - db
+    environment:
+      # Django will read these to build DATABASES config (you wire this up in settings.py)
+      DJANGO_DB_NAME: tallyapp
+      DJANGO_DB_USER: tallyapp
+      DJANGO_DB_PASSWORD: s3cret-N!nja
+      DJANGO_DB_HOST: db
+      DJANGO_DB_PORT: "5432"
+      DJANGO_SECRET_KEY: dev-only-change-me
+      DJANGO_DEBUG: "1"
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+
+volumes:
+  tallyapp_postgres_data:
